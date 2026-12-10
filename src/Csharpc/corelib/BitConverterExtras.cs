@@ -79,6 +79,7 @@ namespace CsharpcCoreLib
         public static bool ToBoolean(byte[] value, int startIndex) => Read(value, startIndex, 1) != 0;
         public static char ToChar(byte[] value, int startIndex) => (char)Read(value, startIndex, 2);
         public static short ToInt16(byte[] value, int startIndex) => (short)Read(value, startIndex, 2);
+        public static Half ToHalf(byte[] value, int startIndex) => BitConverter.Int16BitsToHalf(ToInt16(value, startIndex));
         public static ushort ToUInt16(byte[] value, int startIndex) => (ushort)Read(value, startIndex, 2);
         public static int ToInt32(byte[] value, int startIndex) => (int)Read(value, startIndex, 4);
         public static uint ToUInt32(byte[] value, int startIndex) => (uint)Read(value, startIndex, 4);
