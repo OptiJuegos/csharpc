@@ -1,0 +1,10 @@
+binary16 mismatches 0
+offset 7E01
+null ArgumentNullException:value
+negative ArgumentOutOfRangeException:startIndex
+equal length ArgumentOutOfRangeException:startIndex
+empty ArgumentOutOfRangeException:startIndex
+short at zero ArgumentException:value
+last byte ArgumentException:value
+int min ArgumentOutOfRangeException:startIndex
+int max ArgumentOutOfRangeException:startIndex
