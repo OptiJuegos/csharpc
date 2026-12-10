@@ -1,0 +1,5 @@
+small allocations True
+large allocation True
+worker allocations True
+thread isolation True
+main monotonic True
