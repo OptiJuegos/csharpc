@@ -503,9 +503,11 @@ namespace CsharpcCoreLib
         public static GCMemoryInfo GetGCMemoryInfo(GCKind kind) => GetGCMemoryInfo();
 
         [DllImport("__Internal", EntryPoint = "csrt_gc_total_allocated")] private static extern long TotalAllocated();
+        [DllImport("__Internal", EntryPoint = "csrt_gc_total_allocated_for_thread")] private static extern long TotalAllocatedForCurrentThread();
         [DllImport("__Internal", EntryPoint = "csrt_gc_total_pause_ticks")] private static extern long TotalPauseTicks();
 
         public static long GetTotalAllocatedBytes(bool precise = false) => TotalAllocated();
+        public static long GetAllocatedBytesForCurrentThread() => TotalAllocatedForCurrentThread();
         public static TimeSpan GetTotalPauseDuration() => new TimeSpan(TotalPauseTicks());
         public static int MaxGeneration => 2;
 

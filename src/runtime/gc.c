@@ -1199,6 +1199,7 @@ static void* alloc_large_locked(size_t size, bool clear) {
         size_t charged = g.large[g.large_count - 1].size;
         g.allocated_since_gc += charged;
         g.total_allocated += charged;
+        tl_self->allocated_bytes += charged;
         size_t heap = g.live_bytes + g.allocated_since_gc;
         if (heap > g.peak_heap) g.peak_heap = heap;
         // Large objects are born old, and the runtime may fill one before any barrier runs.
@@ -1259,6 +1260,7 @@ static void* alloc_large_locked(size_t size, bool clear) {
         size_t charged = g.large[g.large_count - 1].size;
         g.allocated_since_gc += charged;
         g.total_allocated += charged;
+        tl_self->allocated_bytes += charged;
         size_t heap = g.live_bytes + g.allocated_since_gc;
         if (heap > g.peak_heap) g.peak_heap = heap;
     }
@@ -1292,6 +1294,7 @@ static inline void* gc_alloc(size_t size, bool clear) {
         if (!slot) return NULL;
     }
     FRESH(slot);
+    tl_self->allocated_bytes += k_size_classes[cls];
     if (clear) memset(slot, 0, k_size_classes[cls]);  // C# semantics: fresh objects are zeroed
     return slot;
 }
@@ -1316,6 +1319,9 @@ int64_t csrt_gc_collection_count(int32_t generation) {
 
 /// GC.GetTotalAllocatedBytes: every byte handed out so far (allocation caches count when they claim slots).
 int64_t csrt_gc_total_allocated(void) { return (int64_t)__atomic_load_n(&g.total_allocated, __ATOMIC_RELAXED); }
+
+/// GC.GetAllocatedBytesForCurrentThread: count actual allocations from this thread's cache and large-object path.
+int64_t csrt_gc_total_allocated_for_thread(void) { return tl_self ? (int64_t)tl_self->allocated_bytes : 0; }
 
 /// GC.GetTotalPauseDuration in 100-ns ticks: the collections' stop-the-world time.
 int64_t csrt_gc_total_pause_ticks(void) {
